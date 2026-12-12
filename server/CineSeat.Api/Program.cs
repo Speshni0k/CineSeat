@@ -106,7 +106,12 @@ if (config.GetValue<bool>("Proxy:Trusted")) app.UseForwardedHeaders();
 app.UseExceptionHandler(e => e.Run(async ctx =>
 {
     var error = ctx.Features.Get<IExceptionHandlerFeature>()?.Error;
-    var (status, message) = error is BookingException be ? (be.StatusCode, be.Message) : (500, "Something went wrong. Please try again.");
+    var (status, message) = error switch
+    {
+        BookingException be => (be.StatusCode, be.Message),
+        BadHttpRequestException bad => (bad.StatusCode, "The request could not be read."), // e.g. 413 for bodies over the limit
+        _ => (500, "Something went wrong. Please try again.")
+    };
     if (status == 500) app.Logger.LogError(error, "Unhandled error");
     await Results.Problem(message, statusCode: status).ExecuteAsync(ctx);
 }));
