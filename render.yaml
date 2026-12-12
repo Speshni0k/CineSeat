@@ -1,0 +1,26 @@
+# Render blueprint: New > Blueprint > pick this repository.
+# Values marked "sync: false" are secrets: Render asks for them once and keeps them out of this public file.
+services:
+  - type: web
+    name: cineseat-api
+    runtime: docker
+    plan: free
+    region: frankfurt          # same region as the Supabase database (eu-central-1)
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths: [server/**]
+    envVars:
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: Jwt__Key
+        generateValue: true    # Render creates a random secret; nobody has to type it
+      - key: Seed__AdminEmail
+        sync: false
+      - key: Seed__AdminPassword
+        sync: false
+      - key: Cors__Origins
+        value: https://speshni0k.github.io

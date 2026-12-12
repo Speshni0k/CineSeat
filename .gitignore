@@ -1,0 +1,19 @@
+# Secrets: never commit
+secrets.json
+.secrets/
+.env
+.env.*
+
+# Build output
+bin/
+obj/
+node_modules/
+dist/
+
+# Editors and tools
+.vs/
+.vscode/
+.idea/
+*.user
+.claude/
+CLAUDE.md
