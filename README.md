@@ -3,7 +3,7 @@
 **A full-stack cinema booking site: pick a movie, choose a showtime, click your seats on the hall map and book.** The front end is React, the back end is an ASP.NET Core Web API with a PostgreSQL database. The design is not mine: I coded it from a Figma file and drew the screens the file does not have in the same style.
 
 **Live site:** https://speshni0k.github.io/CineSeat/
-**API (Swagger):** https://cineseat-api.onrender.com/swagger
+**API (Swagger):** https://cineseat-api-kit0.onrender.com/swagger
 
 **Demo login:** `demo@cineseat.app` / `Demo1234!` (or create your own account in a few seconds).
 
