@@ -8,7 +8,7 @@ function csp(apiUrl) {
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self'",
-    "font-src 'self'",
+    "font-src 'self' data:",
     "img-src 'self' https: data:",
     `connect-src 'self' ${new URL(apiUrl).origin}`,
     "object-src 'none'",
