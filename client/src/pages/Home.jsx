@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ErrorBox, Loading, useApi } from '../components'
+import { ErrorBox, Loading } from '../components'
+import { useApi } from '../useApi'
 import { posterSrc } from '../format'
 
 export default function Home() {

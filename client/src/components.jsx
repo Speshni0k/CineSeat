@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { api } from './api'
 import { useAuth } from './auth'
 
 export function Logo() {
@@ -39,21 +38,6 @@ export function Header() {
       </nav>
     </header>
   )
-}
-
-/** Loads data from the API. `reload` fetches again. */
-export function useApi(path) {
-  const [state, setState] = useState({ data: null, error: null, loading: true })
-  const load = useCallback(() => {
-    let alive = true
-    setState((s) => ({ ...s, loading: true, error: null }))
-    api(path)
-      .then((data) => alive && setState({ data, error: null, loading: false }))
-      .catch((error) => alive && setState({ data: null, error, loading: false }))
-    return () => { alive = false }
-  }, [path])
-  useEffect(load, [load])
-  return { ...state, reload: load }
 }
 
 export function Loading() {

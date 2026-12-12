@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { api } from '../api'
-import { ErrorBox, Loading, useApi } from '../components'
+import { ErrorBox, Loading } from '../components'
+import { useApi } from '../useApi'
 import { longDate, money, time } from '../format'
 
 export function Success() {

@@ -91,6 +91,7 @@ if (config.GetValue<bool>("Proxy:Trusted"))
 builder.Services.AddProblemDetails();
 builder.Services.AddControllers();
 builder.Services.AddHealthChecks();
+builder.Services.AddHsts(o => o.MaxAge = TimeSpan.FromDays(365));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
@@ -142,9 +143,25 @@ app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
 if (!app.Environment.IsEnvironment("Testing"))
 {
-    using var scope = app.Services.CreateScope();
-    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
-    await SeedData.InitAsync(scope.ServiceProvider, config, TimeProvider.System);
+    async Task SeedAsync()
+    {
+        using var scope = app.Services.CreateScope();
+        await SeedData.InitAsync(scope.ServiceProvider, config, TimeProvider.System);
+    }
+    using (var scope = app.Services.CreateScope())
+        await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+    await SeedAsync();
+    // Keep the 7-day schedule filled even if the server never sleeps.
+    _ = Task.Run(async () =>
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromHours(6));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(app.Lifetime.ApplicationStopping))
+                try { await SeedAsync(); } catch (Exception e) { app.Logger.LogError(e, "Schedule refresh failed"); }
+        }
+        catch (OperationCanceledException) { } // app is stopping
+    });
 }
 
 app.Run();

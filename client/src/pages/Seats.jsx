@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth'
-import { ErrorBox, Loading, useApi } from '../components'
+import { ErrorBox, Loading } from '../components'
+import { useApi } from '../useApi'
 import { longDate, money, time } from '../format'
 
 export const PENDING_KEY = 'cineseat.pending'
@@ -28,6 +29,7 @@ export default function Seats() {
 
   const chosen = map.seats.filter((s) => picked.has(s.id) && !s.taken)
   const total = chosen.reduce((sum, s) => sum + s.price, 0)
+  // oxlint-disable-next-line react/purity -- re-checked on every render on purpose; the API also refuses started showtimes
   const started = new Date(map.startsAt) <= new Date()
 
   const toggle = (seat) => {

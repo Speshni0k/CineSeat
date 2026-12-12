@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../auth'
-import { ErrorBox, Field, Loading, Logo, useApi } from '../components'
+import { ErrorBox, Field, Loading, Logo } from '../components'
+import { useApi } from '../useApi'
 import { longDate, money, posterSrc, time } from '../format'
 
+const THIS_YEAR = new Date().getFullYear()
 const POSTERS = ['orbit-of-ash', 'lantern-keeper', 'midnight-bakery', 'glass-harbor', 'pip-paper-moon',
   'northbound-wolves', 'quiet-floor', 'letters-to-lisbon', 'ironclad-run'].map((p) => `posters/${p}.svg`)
 const RATINGS = ['G', 'PG', 'PG-13', 'R', 'NC-17']
@@ -64,7 +66,7 @@ function Movies() {
   const [open, setOpen] = useState(false)
   const [done, setDone] = useState('')
   const f = useForm(
-    { title: '', genre: '', synopsis: '', durationMinutes: 110, ageRating: 'PG-13', score: 7.5, year: new Date().getFullYear(), director: '', cast: '', posterUrl: POSTERS[0] },
+    { title: '', genre: '', synopsis: '', durationMinutes: 110, ageRating: 'PG-13', score: 7.5, year: THIS_YEAR, director: '', cast: '', posterUrl: POSTERS[0] },
     async (form) => {
       const m = await api('/api/admin/movies', { method: 'POST', body: { ...form, durationMinutes: +form.durationMinutes, score: +form.score, year: +form.year } })
       setDone(`"${m.title}" is added. Now give it a showtime.`)

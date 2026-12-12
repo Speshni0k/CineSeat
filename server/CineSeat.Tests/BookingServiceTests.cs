@@ -9,7 +9,7 @@ namespace CineSeat.Tests;
 /// <summary>Runs against a real PostgreSQL in Docker: the double-booking guard is a database index, so SQLite or in-memory would not prove it.</summary>
 public class PostgresFixture : IAsyncLifetime
 {
-    readonly PostgreSqlContainer _pg = new PostgreSqlBuilder().WithImage("postgres:17-alpine").Build();
+    readonly PostgreSqlContainer _pg = new PostgreSqlBuilder("postgres:17-alpine").Build();
     public string ConnectionString => _pg.GetConnectionString();
 
     public async Task InitializeAsync()

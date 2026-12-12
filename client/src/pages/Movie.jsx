@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ErrorBox, Loading, useApi } from '../components'
+import { ErrorBox, Loading } from '../components'
+import { useApi } from '../useApi'
 import { dayKey, duration, longDate, money, posterSrc, time } from '../format'
 
 export default function Movie() {
