@@ -77,7 +77,7 @@ PostgreSQL (Supabase)
 |---|---|
 | `client/` | React 19, Vite, React Router (HashRouter, so links work on GitHub Pages), plain CSS, self-hosted Poppins and Roboto fonts |
 | `server/CineSeat.Api` | ASP.NET Core Web API (.NET 10), EF Core with migrations, PostgreSQL, ASP.NET Identity, JWT login, Swagger |
-| `server/CineSeat.Tests` | xUnit tests for the booking rules, run against a real PostgreSQL in Docker (Testcontainers) |
+| `server/CineSeat.Tests` | xUnit tests on a real PostgreSQL in Docker (Testcontainers): the booking rules, plus HTTP tests of the whole API (login, someone else's tickets, simultaneous bookings, account lockout, rate limits, admin rights) |
 | Hosting | Client: GitHub Pages (GitHub Actions). API: Render, Docker, free plan. Database: Supabase |
 
 Main API endpoints (all documented in Swagger):

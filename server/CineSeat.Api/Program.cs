@@ -14,7 +14,8 @@ using Microsoft.OpenApi;
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 // Local secrets live in a git-ignored file next to the solution (see docs/environment.md).
-config.AddJsonFile(Path.Combine(builder.Environment.ContentRootPath, "..", "secrets.json"), optional: true);
+if (!builder.Environment.IsEnvironment("Testing")) // tests bring their own database and key
+    config.AddJsonFile(Path.Combine(builder.Environment.ContentRootPath, "..", "secrets.json"), optional: true);
 
 builder.WebHost.ConfigureKestrel(k => k.Limits.MaxRequestBodySize = 64 * 1024); // the API only takes small JSON
 
